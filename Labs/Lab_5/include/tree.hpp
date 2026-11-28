@@ -1,5 +1,6 @@
 #pragma once
 #include "node.hpp"
+#include <algorithm>
 
 template <class T1>
 class BST
@@ -34,7 +35,10 @@ template <class T1>
 void BST<T1>::destroyTree(Node<T1>* root)
 {
     if (root == nullptr) return;
-    else if (root->getLeft() == nullptr && root->getRight() == nullptr) remove(root->getData());
+    else if (root->getLeft() == nullptr && root->getRight() == nullptr) {
+        remove(root->getData());
+        return;
+    }
     else {
         destroyTree(root->getLeft());
         destroyTree(root->getRight());
@@ -63,7 +67,19 @@ Node<T1> *BST<T1>::removeData(Node<T1> *root, T1 data)
 template <class T1>
 Node<T1> *BST<T1>::minVal(Node<T1> *root)
 {
-    return nullptr;
+    Node<T1>* minNode = root;
+    Node<T1>* temp1;
+    Node<T1>* temp2;
+    if (minNode == nullptr) return minNode;
+    else if (minNode->getLeft() == nullptr && minNode->getRight() == nullptr){
+        return minNode;
+    }
+    else {
+        temp1 = minVal(minNode->getLeft());
+        temp2 = minVal(minNode->getRight());
+    }
+    (temp1->getData() < temp2->getData()) ? minNode = temp1 : minNode = temp2;
+    return minNode;
 }
 
 // Given data and a node, recursively walk the tree to find that node if it exists.
