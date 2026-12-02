@@ -60,6 +60,17 @@ void BST<T1>::remove(T1 data)
 template <class T1>
 Node<T1> *BST<T1>::removeData(Node<T1> *root, T1 data)
 {
+    Node<T1>* toBeDeleted;
+    if (root->getData() == data) {
+        toBeDeleted = root;
+        if (root->getLeft() == nullptr && root->getRight() == nullptr) {
+            delete toBeDeleted;
+        }
+    }
+    else {
+        removeData(root->getLeft(), data);
+        removeData(root->getRight(), data);
+    }
     return nullptr;
 }
 
